@@ -1,0 +1,73 @@
+﻿<Window x:Class="IPhoneView.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:IPhoneView.Controls"
+        Title="PCM x IOS" Icon="Assets/iPhoneView.ico" Width="1000" Height="740"
+        MinWidth="660" MinHeight="420"
+        Background="#171B23" Foreground="#E8EDF5"
+        WindowStartupLocation="CenterScreen"
+        PreviewKeyDown="Window_KeyDown" Closing="Window_Closing">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="Padding" Value="12,4" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border x:Name="Toolbar" Background="#202631" Padding="14,10">
+            <WrapPanel Orientation="Horizontal">
+                <Label Content="Thiết bị"
+                       Target="{Binding ElementName=Devices}" Foreground="#C8D2E3"
+                       Padding="0,0,12,0" VerticalAlignment="Center" />
+                <ComboBox x:Name="Devices" DisplayMemberPath="DisplayName" SelectedValuePath="Id"
+                          SelectionChanged="Device_SelectionChanged" VerticalContentAlignment="Center"
+                          Width="190" ToolTip="{Binding SelectedItem.DisplayName, RelativeSource={RelativeSource Self}}"
+                          ToolTipService.ShowOnDisabled="True"
+                          AutomationProperties.Name="iPhone qua USB" />
+                <Button x:Name="SettingsButton" Width="32" Padding="0" Margin="8,0,0,0"
+                        ToolTip="Cài đặt" AutomationProperties.Name="Cài đặt" Click="Settings_Click">
+                    <Path Width="16" Height="16" Stretch="Uniform"
+                          Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                          Data="M7,0 H11 L12,3 L14,4 L17,3 L19,6 L17,9 V11 L19,14 L17,17 L14,16 L12,17 L11,20 H7 L6,17 L4,16 L1,17 L-1,14 L1,11 V9 L-1,6 L1,3 L4,4 L6,3 Z M9,7 A3,3 0 1 0 9,13 A3,3 0 1 0 9,7 Z" />
+                </Button>
+                <Button x:Name="RefreshButton" Content="Làm mới" Click="Refresh_Click"
+                        IsEnabled="False" Margin="8,0,0,0" />
+                <Button x:Name="CaptureButton" Content="Bắt đầu" Click="Capture_Click"
+                        IsEnabled="False" MinWidth="92" Margin="8,0,0,0" />
+                <Button Content="Toàn màn hình" Click="Fullscreen_Click" ToolTip="F11" Margin="8,0,0,0" />
+            </WrapPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Background="Black">
+            <controls:NativePreviewHost x:Name="Preview" Visibility="Hidden" Focusable="False" />
+            <StackPanel x:Name="EmptyState" Margin="32" MaxWidth="440"
+                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock x:Name="EmptyTitle" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <TextBlock x:Name="EmptyDetail" Foreground="#B4C0D2" FontSize="14" LineHeight="22"
+                           TextWrapping="Wrap" Margin="0,10,0,0" />
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="2" x:Name="FpsBar" Background="Black">
+            <TextBlock x:Name="Metrics" HorizontalAlignment="Left" Margin="6,1,0,1"
+                       FontSize="14" FontWeight="SemiBold" Foreground="#E8EDF5">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Style.Triggers>
+                            <Trigger Property="Text" Value="">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </Border>
+    </Grid>
+</Window>
